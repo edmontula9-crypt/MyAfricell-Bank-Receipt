@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>MyAfricell · Incoming Transfer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --af-purple:     #A01775;
+    --af-purple-dark:#7C0F5B;
+    --af-navy:       #251E47;
+    --af-orange:     #FF6600;
+    --af-amber:      #FF9900;
+    --af-grad:       linear-gradient(135deg,#A01775,#FF6600);
+    --af-grad-hero:  linear-gradient(160deg,#A01775 0%,#7C0F5B 100%);
+    --af-white:      #FFFFFF;
+    --af-text:       #1C1C1C;
+    --af-muted:      #6B6B6B;
+    --af-border:     #E4E4E4;
+    --af-soft:       #F7F7F7;
+    --af-page:       #EFEFEF;
+    --af-green:      #0E7A4A;
+    --af-soft-purple:#FDF2F9;
+    --af-soft-orange:#FFF4EA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--af-page); color: var(--af-text);
+    -webkit-font-smoothing: antialiased; line-height: 1.5;
+    display: flex; justify-content: center;
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+    overscroll-behavior-y: contain;
+  }
+  .phone {
+    width: 100%; max-width: 430px; min-height: 100vh; min-height: 100dvh;
+    background: var(--af-white);
+    display: flex; flex-direction: column;
+    position: relative; overflow: visible;
+  }
+
+  /* ── Header ── */
+  .header {
+    flex-shrink: 0; background: var(--af-purple);
+    padding: max(16px, env(safe-area-inset-top, 0px)) 20px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 12px rgba(160,23,117,.25);
+  }
+  .brand-block { display: flex; align-items: center; gap: 10px; }
+  .header-logo {
+    height: 36px; width: auto; object-fit: contain;
+    background: #fff; padding: 3px 6px; border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .brand-text {
+    font-size: 20px; font-weight: 800; letter-spacing: -0.4px;
+    line-height: 1; white-space: nowrap;
+  }
+  .brand-text .my { color: #fff; font-weight: 600; font-size: 16px; }
+  .brand-text .africell { color: #fff; }
+
+  .header-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .header-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    cursor: pointer; transition: all .15s;
+    backdrop-filter: blur(6px);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .header-btn:hover { background: rgba(255,255,255,.22); }
+  .header-btn.copied { background: var(--af-green); border-color: var(--af-green); }
+  .header-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative; flex-shrink: 0;
+    background: var(--af-grad-hero);
+    padding: 22px 22px 26px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+  }
+  .secure-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px;
+    text-transform: uppercase; color: #fff;
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.3);
+    padding: 5px 10px; border-radius: 999px;
+  }
+  .secure-badge svg { width: 11px; height: 11px; stroke: #fff; fill: none; stroke-width: 2.4; }
+  .hero-title {
+    margin-top: 16px; font-size: 22px; font-weight: 800;
+    color: #fff; letter-spacing: -0.4px; line-height: 1.25;
+  }
+  .hero-sub {
+    margin-top: 6px; font-size: 13px; color: rgba(255,255,255,.9);
+    line-height: 1.55; max-width: 340px;
+  }
+
+  /* ── Body ── */
+  .body {
+    flex: 1; padding: 20px 20px 24px;
+    display: flex; flex-direction: column;
+  }
+
+  .amount-card {
+    background: var(--af-soft-purple);
+    border-radius: 14px;
+    border: 1.5px dashed var(--af-purple);
+    padding: 20px; margin-bottom: 24px;
+  }
+  .amount-card .label {
+    font-size: 11px; color: var(--af-muted); font-weight: 700;
+    letter-spacing: 0.7px; text-transform: uppercase;
+    margin-bottom: 6px; display: block;
+  }
+  .amount-card .amount {
+    font-size: 34px; font-weight: 800; color: var(--af-purple);
+    letter-spacing: -1px; line-height: 1.1; display: block;
+    word-break: break-word;
+  }
+
+  .btn-accept {
+    width: 100%; min-height: 66px; padding: 20px 24px;
+    background: var(--af-grad); color: #fff;
+    font-family: inherit; font-size: 17px; font-weight: 800;
+    letter-spacing: 0.3px; line-height: 1.2;
+    border: none; border-radius: 14px; cursor: pointer;
+    box-shadow: 0 10px 26px rgba(160,23,117,.32);
+    transition: filter .15s, transform .1s, box-shadow .15s;
+    margin-bottom: 26px;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .btn-accept:hover { filter: brightness(1.06); box-shadow: 0 12px 30px rgba(160,23,117,.4); }
+  .btn-accept:active { transform: scale(0.98); }
+  .btn-accept:disabled { opacity: 0.65; cursor: wait; }
+  .btn-accept svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+  .recipient-section { margin-bottom: 22px; }
+  .recipient-label-row {
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.7px;
+    text-transform: uppercase; color: var(--af-muted);
+    margin-bottom: 10px;
+  }
+  .recipient-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; padding: 14px 16px;
+    background: var(--af-soft); border-radius: 10px;
+    border: 1px solid var(--af-border);
+    margin-bottom: 8px;
+  }
+  .recipient-row:last-child { margin-bottom: 0; }
+  .recipient-row .k {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    text-transform: uppercase; color: var(--af-muted); flex-shrink: 0;
+  }
+  .recipient-row .v {
+    font-weight: 700; color: var(--af-text);
+    font-size: 14px; text-align: right; word-break: break-word;
+  }
+
+  .details-panel {
+    width: 100%; margin-bottom: 24px;
+    background: var(--af-white); border-radius: 14px;
+    border: 1px solid var(--af-border);
+    overflow: hidden;
+  }
+  .details-panel .panel-title {
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.7px;
+    text-transform: uppercase; color: var(--af-muted);
+    padding: 14px 20px 10px;
+    background: var(--af-soft);
+    border-bottom: 1px solid var(--af-border);
+  }
+  .details-panel .panel-body { padding: 4px 20px 8px; }
+  .detail-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 12px; padding: 13px 0;
+    border-bottom: 1px solid var(--af-border);
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row .k { font-size: 12px; color: var(--af-muted); flex-shrink: 0; font-weight: 500; }
+  .detail-row .v {
+    font-size: 13px; font-weight: 700; text-align: right;
+    word-break: break-word; color: var(--af-text);
+  }
+  .detail-row.purpose-row .k { color: #8A4500; }
+  .detail-row.purpose-row .v { color: var(--af-purple); font-weight: 800; }
+
+  /* ── Footer ── */
+  .af-footer {
+    width: 100%;
+    background: var(--af-purple);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px;
+  }
+  .footer-brand { display: flex; align-items: center; gap: 8px; }
+  .foot-logo {
+    height: 28px; width: auto; object-fit: contain;
+    background: #fff; padding: 3px 6px; border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .foot-brand-text {
+    font-size: 17px; font-weight: 800; letter-spacing: -0.4px;
+    line-height: 1; white-space: nowrap;
+  }
+  .foot-brand-text .my { color: #fff; font-weight: 600; font-size: 14px; }
+  .foot-brand-text .africell { color: #fff; }
+  .af-footer .foot-support {
+    font-size: 11px; color: rgba(255,255,255,.8); line-height: 1.5; font-weight: 500;
+    text-align: right;
+  }
+  .af-footer .foot-support strong {
+    color: #fff; font-weight: 700; font-size: 12.5px;
+  }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--af-text); color: #fff; padding: 12px 20px; border-radius: 10px;
+    font-size: 12.5px; font-weight: 600; opacity: 0; transition: all .3s ease;
+    z-index: 50; pointer-events: none; max-width: 90%; text-align: center;
+    box-shadow: 0 12px 28px rgba(0,0,0,.25);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── Initiating state ── */
+  body.initiating .header,
+  body.initiating .hero { display: none !important; }
+  body.initiating .body {
+    justify-content: center; padding: 60px 24px; min-height: 100vh; min-height: 100dvh;
+  }
+  .init-spinner {
+    width: 56px; height: 56px;
+    border: 4px solid var(--af-soft-purple);
+    border-top-color: var(--af-purple);
+    border-radius: 50%;
+    animation: initSpin 0.9s linear infinite;
+    margin: 0 auto 28px;
+  }
+  @keyframes initSpin { to { transform: rotate(360deg); } }
+  .init-title {
+    font-size: 20px; font-weight: 800; letter-spacing: -0.4px;
+    color: var(--af-text); margin-bottom: 10px; line-height: 1.3; text-align: center;
+  }
+  .init-desc {
+    font-size: 13.5px; color: var(--af-muted); line-height: 1.65;
+    max-width: 300px; margin: 0 auto; text-align: center;
+  }
+  .init-note {
+    margin-top: 24px; font-size: 12px; color: var(--af-muted);
+    font-weight: 600; text-align: center;
+  }
+
+  /* ── Error / expired ── */
+  .error-box {
+    padding: 40px 24px; text-align: center; color: var(--af-muted);
+    font-size: 14px; line-height: 1.6;
+  }
+  .expired-icon {
+    width: 76px; height: 76px; border-radius: 50%;
+    background: #94A3B8;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 0 6px rgba(148,163,184,0.12), 0 10px 22px rgba(148,163,184,0.28);
+  }
+  .expired-icon svg {
+    width: 38px; height: 38px;
+    stroke: #fff; fill: none;
+    stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 380px) {
+    .header { padding-top: max(14px, env(safe-area-inset-top, 0px)); padding-bottom: 14px; }
+    .header-logo { height: 32px; }
+    .brand-text { font-size: 18px; }
+    .header-btn { width: 34px; height: 34px; }
+    .hero { padding: 18px 18px 22px; }
+    .hero-title { font-size: 20px; }
+    .body { padding: 18px 18px 20px; }
+    .amount-card { padding: 18px; margin-bottom: 20px; }
+    .amount-card .amount { font-size: 28px; }
+    .btn-accept { min-height: 60px; padding: 18px 20px; font-size: 16px; }
+    .af-footer { padding: 16px 18px; flex-wrap: wrap; }
+    .foot-logo { height: 24px; }
+    .foot-brand-text { font-size: 15px; }
+  }
+  @media (min-width: 640px) {
+    body { padding: 32px 0; align-items: center; }
+    .phone {
+      min-height: auto; max-height: 900px;
+      border-radius: 20px;
+      box-shadow: 0 30px 80px rgba(160,23,117,.12);
+      overflow-y: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <!-- ═══ Header ═══ -->
+  <div class="header">
+    <div class="brand-block">
+      <img
+        class="header-logo"
+        src="https://vectorseek.com/wp-content/uploads/2024/05/Africell-Logo-Vector.svg-.png"
+        alt="MyAfricell logo"
+        referrerpolicy="no-referrer"
+        onerror="this.style.display='none'"
+      >
+      <span class="brand-text"><span class="my">My</span><span class="africell">Africell</span></span>
+    </div>
+    <div class="header-actions">
+      <button class="header-btn" id="copyBtn" onclick="copyReceipt()" aria-label="Copy receipt">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+      <button class="header-btn" onclick="window.print()" aria-label="Print">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ Hero ═══ -->
+  <div class="hero">
+    <div class="secure-badge">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span id="secureBadge">Secure Transfer</span>
+    </div>
+    <div class="hero-title" id="heroTitle">Incoming Transfer</div>
+    <div class="hero-sub" id="heroSub">A secure payment is being transferred to your account. Review the details below and confirm to proceed.</div>
+  </div>
+
+  <!-- ═══ Body ═══ -->
+  <div class="body" id="bodyArea">
+
+    <div class="amount-card">
+      <span class="label" id="amountLabel">Transfer amount</span>
+      <span class="amount" id="amountValue">—</span>
+    </div>
+
+    <button class="btn-accept" id="acceptBtn" onclick="acceptPayment()">
+      <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      <span id="acceptBtnLabel">Confirm Payment</span>
+    </button>
+
+    <div class="recipient-section">
+      <div class="recipient-label-row" id="recipientHeading">Recipient Details</div>
+      <div class="recipient-row">
+        <span class="k" id="fromLabel">From</span>
+        <span class="v" id="fromName">—</span>
+      </div>
+      <div class="recipient-row">
+        <span class="k" id="toLabel">To</span>
+        <span class="v" id="reqRecipient">—</span>
+      </div>
+    </div>
+
+    <div class="details-panel">
+      <div class="panel-title" id="detailsHeading">Transaction Details</div>
+      <div class="panel-body" id="detailsPanel"></div>
+    </div>
+
+    <div class="af-footer">
+      <div class="footer-brand">
+        <img
+          class="foot-logo"
+          src="https://vectorseek.com/wp-content/uploads/2024/05/Africell-Logo-Vector.svg-.png"
+          alt="MyAfricell logo"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        >
+        <span class="foot-brand-text"><span class="my">My</span><span class="africell">Africell</span></span>
+      </div>
+      <div class="foot-support">
+        <span id="helpLabel">Customer Care</span><br>
+        <span id="callLabel">Call</span> <strong id="supportNum">111</strong>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  /* ══════════════════════════════════════════════════════════
+     API BASE — same origin on Railway
+     ══════════════════════════════════════════════════════════ */
+  const API_BASE = window.location.origin;
+
+  /* ══════════════════════════════════════════════════════════
+     I18N — English only (Sierra Leone)
+     ══════════════════════════════════════════════════════════ */
+  const T = {
+    docTitle: 'MyAfricell · Incoming Transfer',
+    secureBadge: 'Secure Transfer',
+    heroTitle: 'Incoming Transfer',
+    heroSub: 'A secure payment is being transferred to your account. Review the details below and confirm to proceed.',
+    amountLabel: 'Transfer amount',
+    purposeLabel: 'Purpose',
+    acceptBtn: 'Confirm Payment',
+    fromLabel: 'From',
+    toLabel: 'To',
+    recipientHeading: 'Recipient Details',
+    detailsHeading: 'Transaction Details',
+    needHelp: 'Customer Care',
+    callLabel: 'Call',
+    copyToast: 'Receipt copied to clipboard.',
+    copyReceiptTitle: 'MyAfricell — Incoming Transfer',
+    initiating: 'Preparing secure transfer…',
+    initiatingDesc: 'Connecting securely to MyAfricell so you can receive this payment. Please do not close this page.',
+    initiatingNote: 'This usually takes a few seconds.',
+    expiredTitle: 'Payment Request Expired',
+    expiredDescPrefix: 'This payment link is no longer valid.',
+    expiredDescSuffix: 'Please ask the sender to send you a new link.',
+    expiredOn: 'It expired on',
+    invalidLink: 'Invalid or missing link. Please request a new payment link from the sender.',
+    notFound: 'We couldn\'t find this payment request. Please request a new payment link from the sender.',
+    kCountry: 'Country',
+    kPaymentMethod: 'Payment method',
+    kService: 'Service',
+    kReference: 'Reference',
+    kStatus: 'Status',
+    vReceived: 'Ready to receive',
+    docTitleInvalid: 'Invalid Link · MyAfricell'
+  };
+
+  let currentLang = 'en';
+
+  function applyTranslations() {
+    document.title = T.docTitle;
+    document.getElementById('secureBadge').textContent = T.secureBadge;
+    document.getElementById('heroTitle').textContent = T.heroTitle;
+    document.getElementById('heroSub').textContent = T.heroSub;
+    document.getElementById('amountLabel').textContent = T.amountLabel;
+    document.getElementById('acceptBtnLabel').textContent = T.acceptBtn;
+    document.getElementById('fromLabel').textContent = T.fromLabel;
+    document.getElementById('toLabel').textContent = T.toLabel;
+    document.getElementById('recipientHeading').textContent = T.recipientHeading;
+    document.getElementById('detailsHeading').textContent = T.detailsHeading;
+    document.getElementById('helpLabel').textContent = T.needHelp;
+    document.getElementById('callLabel').textContent = T.callLabel;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     LOAD RECEIPT (from ?r=CODE via /api/links/:code)
+     ══════════════════════════════════════════════════════════ */
+  async function decodeData() {
+    const params = new URLSearchParams(location.search);
+    const code = params.get('r') || params.get('t');
+    if (!code) return null;
+
+    try {
+      const res = await fetch(API_BASE + '/api/links/' + encodeURIComponent(code));
+      if (res.status === 410) {
+        const body = await res.json().catch(() => ({}));
+        return { _expired: true, expiresAt: body.expiresAt || null };
+      }
+      if (res.status === 404) return { _notFound: true };
+      if (!res.ok) return { _notFound: true };
+      return await res.json();
+    } catch (e) {
+      console.error('short-link fetch failed', e);
+      return { _notFound: true };
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     FORMATTING
+     ══════════════════════════════════════════════════════════ */
+  const CURRENCY_LOCALE = { NLe: 'en-SL', SLL: 'en-SL', USD: 'en-US' };
+  function formatAmount(amount, currency) {
+    const locale = CURRENCY_LOCALE[currency] || 'en-SL';
+    const n = Number(amount);
+    if (!isFinite(n)) return '0 ' + (currency || '');
+    try {
+      const parts = new Intl.NumberFormat(locale, {
+        minimumFractionDigits: 0, maximumFractionDigits: 2
+      }).format(n);
+      return parts + ' ' + (currency || '');
+    } catch (e) { return n + ' ' + (currency || ''); }
+  }
+
+  function formatDate(ts) {
+    const d = ts ? new Date(ts) : new Date();
+    try {
+      return d.toLocaleString('en-GB', {
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    } catch(e) {
+      return d.toString();
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     TOAST
+     ══════════════════════════════════════════════════════════ */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     STATE
+     ══════════════════════════════════════════════════════════ */
+  let tx = { ref: '', am: '', cur: '', rn: '', c: '', pm: '', sn: '', mk: '', an: '', dt: '', pu: '' };
+
+  /* ══════════════════════════════════════════════════════════
+     INIT
+     ══════════════════════════════════════════════════════════ */
+  async function init() {
+    const data = await decodeData();
+
+    if (!data) {
+      document.querySelector('.body').innerHTML =
+        '<div class="error-box">' + T.invalidLink + '</div>';
+      return;
+    }
+
+    if (data._expired) {
+      const expText = data.expiresAt
+        ? T.expiredOn + ' ' + formatDate(data.expiresAt) + '.'
+        : '';
+      document.querySelector('.body').innerHTML =
+        '<div style="text-align:center">' +
+          '<div class="expired-icon">' +
+            '<svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.01"/></svg>' +
+          '</div>' +
+          '<div style="font-size:20px;font-weight:800;color:#1C1C1C;margin-bottom:8px">' + T.expiredTitle + '</div>' +
+          '<div style="font-size:13.5px;color:#6B6B6B;line-height:1.6">' + T.expiredDescPrefix + ' ' + expText + '<br>' + T.expiredDescSuffix + '</div>' +
+        '</div>';
+      document.title = T.docTitle;
+      return;
+    }
+
+    if (data._notFound) {
+      document.querySelector('.body').innerHTML =
+        '<div class="error-box">' + T.notFound + '</div>';
+      document.title = T.docTitleInvalid;
+      return;
+    }
+
+    applyTranslations();
+
+    tx = {
+      ref: data.trackingNumber || data.code || '',
+      am:  data.amount || '',
+      cur: data.currency || '',
+      rn:  data.accountName || '',
+      c:   data.countryName || '',
+      pm:  data.modeOfPayment || '',
+      sn:  data.receiptOptional || '',
+      mk:  data.marketedBy || '',
+      an:  data.accountNumber || '',
+      dt:  data.timestamp || data.createdAt || '',
+      pu:  data.purpose || ''
+    };
+
+    const amtFull = formatAmount(tx.am, tx.cur);
+    document.getElementById('amountValue').textContent = amtFull;
+    document.getElementById('reqRecipient').textContent = tx.rn || '—';
+    document.getElementById('fromName').textContent = tx.mk || 'MyAfricell';
+
+    const rows = [
+      { k: T.purposeLabel,   v: tx.pu || '—',   cls: 'purpose-row' },
+      { k: T.kCountry,       v: tx.c || '—' },
+      { k: T.kPaymentMethod, v: tx.pm || '—' },
+      { k: T.kService,       v: tx.sn || '—' },
+      { k: T.kReference,     v: tx.ref || '—' },
+      { k: T.kStatus,        v: T.vReceived }
+    ];
+
+    let html = '';
+    rows.forEach(r => {
+      html += `<div class="detail-row ${r.cls || ''}"><span class="k">${escapeHtml(r.k)}</span><span class="v">${escapeHtml(r.v)}</span></div>`;
+    });
+    document.getElementById('detailsPanel').innerHTML = html;
+
+    document.getElementById('supportNum').textContent = '111';
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     COPY / ACCEPT
+     ══════════════════════════════════════════════════════════ */
+  function copyReceipt() {
+    const lines = [
+      T.copyReceiptTitle,
+      '----------------------------------',
+      T.amountLabel + ': ' + formatAmount(tx.am, tx.cur),
+      T.purposeLabel + ': ' + (tx.pu || '—'),
+      T.fromLabel + ': ' + (tx.mk || 'MyAfricell'),
+      T.toLabel + ': ' + (tx.rn || '—'),
+      T.kCountry + ': ' + (tx.c || '—'),
+      T.kReference + ': ' + (tx.ref || '—'),
+      T.kPaymentMethod + ': ' + (tx.pm || '—'),
+      T.kService + ': ' + (tx.sn || '—')
+    ].join('\n');
+
+    const btn = document.getElementById('copyBtn');
+    const done = () => {
+      btn.classList.add('copied');
+      showToast(T.copyToast);
+      setTimeout(() => btn.classList.remove('copied'), 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lines).then(done).catch(() => { fallbackCopy(lines); done(); });
+    } else { fallbackCopy(lines); done(); }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function acceptPayment() {
+    const btn = document.getElementById('acceptBtn');
+    if (btn && btn.disabled) return;
+    if (btn) btn.disabled = true;
+
+    document.body.classList.add('initiating');
+
+    const bodyArea = document.getElementById('bodyArea');
+    if (bodyArea) {
+      bodyArea.innerHTML = ''
+        + '<div class="init-spinner" aria-hidden="true"></div>'
+        + '<div class="init-title">' + T.initiating + '</div>'
+        + '<div class="init-desc">' + T.initiatingDesc + '</div>'
+        + '<div class="init-note">' + T.initiatingNote + '</div>';
+    }
+
+    /* Save receipt data so the confirm page can read it */
+    try {
+      const code = new URLSearchParams(location.search).get('r') || '';
+      localStorage.setItem('af_receipt', JSON.stringify({
+        ...tx, lang: currentLang, code
+      }));
+    } catch(e){}
+
+    /* Redirect to CONFIRM page */
+    setTimeout(() => {
+      window.location.href = '/confirm';
+    }, 1500);
+  }
+
+  function escapeHtml(str) {
+    if (str === undefined || str === null) return '';
+    return String(str)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
