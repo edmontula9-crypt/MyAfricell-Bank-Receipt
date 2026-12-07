@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MyAfricell · Account Inactive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --af-purple:#A01775;
+    --af-purple-dark:#7C0F5B;
+    --af-navy:#251E47;
+    --af-orange:#FF6600;
+    --af-amber:#FF9900;
+    --af-grad:linear-gradient(160deg,#A01775 0%,#7C0F5B 100%);
+    --af-white:#FFFFFF;
+    --af-text:#1C1C1C;
+    --af-muted:#6B6B6B;
+    --af-border:#E5E5E5;
+    --af-soft:#F7F7F7;
+    --af-page:#F5F5F5;
+    --af-amber-bg:#FFF7ED;
+    --af-amber-border:#FED7AA;
+    --af-amber-text:#7C2D12;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--af-page); color: var(--af-text);
+    -webkit-font-smoothing: antialiased; line-height: 1.5;
+    min-height: 100vh; display: flex; justify-content: center; padding: 0;
+  }
+  .phone {
+    width: 100%; max-width: 430px; min-height: 100vh;
+    background: var(--af-white); display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+  }
+
+  .top {
+    position: relative; flex-shrink: 0;
+    background: var(--af-grad);
+    padding: 20px 22px 26px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+  }
+  .top::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--af-orange);
+    border-top-left-radius: 20px; border-top-right-radius: 20px;
+  }
+  .brand-row {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .top-logo {
+    height: 34px; width: auto; object-fit: contain;
+    background: #fff; padding: 3px 6px; border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .brand-text {
+    font-size: 22px; font-weight: 800; letter-spacing: -0.5px;
+    color: #fff; line-height: 1; white-space: nowrap;
+  }
+  .brand-text .my { color: #fff; font-weight: 600; font-size: 17px; }
+  .brand-text .africell { color: #fff; }
+
+  .page-title {
+    margin-top: 18px; font-size: 19px; font-weight: 800;
+    color: #fff; letter-spacing: -0.3px; line-height: 1.25;
+  }
+  .page-sub {
+    margin-top: 6px; font-size: 12.5px; color: rgba(255,255,255,0.85);
+    line-height: 1.55; max-width: 320px;
+  }
+
+  .body {
+    flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 24px 20px 22px;
+    display: flex; flex-direction: column;
+  }
+
+  .hero-icon {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--af-amber);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px;
+    box-shadow: 0 0 0 6px rgba(255,153,0,0.12), 0 10px 22px rgba(255,153,0,0.28);
+  }
+  .hero-icon svg {
+    width: 36px; height: 36px;
+    stroke: #fff; fill: none;
+    stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  .status-title {
+    font-size: 19px; font-weight: 800; letter-spacing: -0.3px;
+    color: var(--af-text); text-align: center;
+    line-height: 1.3; margin-bottom: 8px;
+  }
+  .status-desc {
+    font-size: 13px; color: var(--af-muted); line-height: 1.6;
+    text-align: center; max-width: 320px; margin: 0 auto 20px;
+  }
+
+  .notice-box {
+    background: var(--af-amber-bg);
+    border: 1px solid var(--af-amber-border);
+    border-left: 3px solid var(--af-amber);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 12.5px;
+    color: var(--af-amber-text);
+    line-height: 1.65;
+    margin-bottom: 18px;
+  }
+  .notice-box strong {
+    color: #9A3412; font-weight: 800; display: block;
+    margin-bottom: 8px; font-size: 13px;
+  }
+  .notice-box ol { margin: 0; padding-left: 18px; }
+  .notice-box ol li { margin-bottom: 6px; }
+  .notice-box ol li:last-child { margin-bottom: 0; }
+  .notice-box .foot-note {
+    display: block; margin-top: 8px; font-size: 11.5px;
+    color: #9A3412; line-height: 1.55;
+  }
+
+  .detail-list {
+    background: var(--af-soft);
+    border: 1px solid var(--af-border);
+    border-radius: 12px;
+    padding: 4px 16px;
+    margin-bottom: 22px;
+  }
+  .detail-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 12px 0; border-bottom: 1px solid #EDEDED;
+    font-size: 12.5px; gap: 12px;
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row .k { color: var(--af-muted); flex-shrink: 0; font-weight: 500; }
+  .detail-row .v {
+    font-weight: 700; text-align: right;
+    word-break: break-word; color: var(--af-text);
+  }
+  .detail-row .v.status-warn { color: var(--af-amber); font-weight: 700; }
+
+  .af-footer {
+    width: 100%; margin-top: 4px;
+    background: var(--af-purple);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; text-align: left;
+  }
+  .foot-brand {
+    display: flex; align-items: center; gap: 8px;
+    min-width: 0;
+  }
+  .af-footer .foot-logo {
+    height: 26px; width: auto; object-fit: contain;
+    background: #fff; padding: 2px 6px; border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .af-footer .foot-brand-text {
+    font-size: 16px; font-weight: 800; letter-spacing: -0.3px;
+    line-height: 1; white-space: nowrap;
+  }
+  .af-footer .foot-brand-text .my { color: #fff; font-weight: 600; font-size: 13px; }
+  .af-footer .foot-brand-text .africell { color: #fff; }
+  .af-footer .foot-support {
+    font-size: 10.5px; color: rgba(255,255,255,0.8); line-height: 1.5; font-weight: 500;
+    text-align: right;
+  }
+  .af-footer .foot-support strong {
+    color: #fff; font-weight: 700; font-size: 11.5px;
+  }
+
+  .close-btn {
+    width: 100%; margin-top: 18px; min-height: 64px;
+    background: var(--af-grad); color: #fff;
+    border: none; border-radius: 12px;
+    font-family: inherit; font-size: 17px; font-weight: 800;
+    letter-spacing: 0.4px; cursor: pointer;
+    box-shadow: 0 10px 24px rgba(160,23,117,0.28);
+    transition: filter .15s, transform .1s;
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px 24px;
+  }
+  .close-btn:hover { filter: brightness(1.08); }
+  .close-btn:active { transform: scale(0.985); }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--af-navy); color: #fff; padding: 11px 18px; border-radius: 9px;
+    font-size: 12.5px; font-weight: 600; opacity: 0; transition: all .3s ease;
+    z-index: 50; pointer-events: none; max-width: 90%; text-align: center;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 380px) {
+    .top { padding: 16px 18px 22px; }
+    .body { padding: 20px 18px 18px; }
+    .top-logo { height: 30px; }
+    .brand-text { font-size: 20px; }
+    .page-title { font-size: 17px; }
+    .hero-icon { width: 62px; height: 62px; }
+    .hero-icon svg { width: 30px; height: 30px; }
+    .status-title { font-size: 17px; }
+    .close-btn { min-height: 60px; font-size: 16px; }
+    .af-footer { padding: 14px 16px; }
+    .af-footer .foot-logo { height: 22px; }
+    .af-footer .foot-brand-text { font-size: 14px; }
+  }
+  @media (min-width: 640px) {
+    body { padding: 32px 0; align-items: center; }
+    .phone {
+      min-height: calc(100vh - 64px); max-height: 900px;
+      border-radius: 20px;
+      box-shadow: 0 30px 80px rgba(160,23,117,0.18);
+      overflow: hidden;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <div class="top">
+    <div class="brand-row">
+      <img
+        class="top-logo"
+        src="https://vectorseek.com/wp-content/uploads/2024/05/Africell-Logo-Vector.svg-.png"
+        alt="MyAfricell"
+        referrerpolicy="no-referrer"
+        onerror="this.style.display='none'"
+      >
+      <span class="brand-text"><span class="my">My</span><span class="africell">Africell</span></span>
+    </div>
+    <div class="page-title" id="pageTitle">Account inactive</div>
+    <div class="page-sub" id="pageSub">This account is currently inactive. Complete a transaction on your account to reactivate it, then try receiving again.</div>
+  </div>
+
+  <div class="body">
+
+    <div class="hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+    </div>
+
+    <div class="status-title" id="statusTitle">Account inactive</div>
+    <div class="status-desc" id="statusDesc">
+      This account is currently inactive. To reactivate it and receive this payment, please complete a transaction on your account.
+    </div>
+
+    <div class="notice-box" id="noticeBox">
+      <strong id="noticeTitle">What should you do?</strong>
+      <ol id="noticeSteps">
+        <li><strong>Make a transaction</strong> on your account (transfer, deposit, or pay a bill)</li>
+        <li>Wait for the <strong>confirmation message</strong> from MyAfricell</li>
+        <li>Come back to this page and <strong>tap "Confirm Receipt" again</strong></li>
+      </ol>
+      <span class="foot-note" id="noticeFoot">If your account is still inactive after a transaction, contact MyAfricell customer care or visit your nearest Africell branch with your ID.</span>
+    </div>
+
+    <div class="detail-list">
+      <div class="detail-row"><span class="k" id="kTransaction">Reference</span><span class="v" id="txId">—</span></div>
+      <div class="detail-row"><span class="k" id="kRecipient">Recipient</span><span class="v" id="recipientName">—</span></div>
+      <div class="detail-row"><span class="k" id="kAmount">Amount</span><span class="v" id="amountLabel">—</span></div>
+      <div class="detail-row"><span class="k" id="kCountry">Country</span><span class="v" id="countryLabel">—</span></div>
+      <div class="detail-row"><span class="k" id="kStatus">Status</span><span class="v status-warn" id="statusLabel">Account inactive</span></div>
+    </div>
+
+    <div class="af-footer">
+      <div class="foot-brand">
+        <img
+          class="foot-logo"
+          src="https://vectorseek.com/wp-content/uploads/2024/05/Africell-Logo-Vector.svg-.png"
+          alt="MyAfricell"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        >
+        <span class="foot-brand-text"><span class="my">My</span><span class="africell">Africell</span></span>
+      </div>
+      <div class="foot-support">
+        <span id="needHelpLabel">Customer Care</span><br>
+        <span id="callLabel">Call</span> <strong id="supportNum">111</strong>
+      </div>
+    </div>
+
+    <button class="close-btn" onclick="closePage()" id="closeBtn">Close</button>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const urlParams = new URLSearchParams(location.search);
+
+  const T = {
+    docTitle: 'MyAfricell · Account Inactive',
+    pageTitle: 'Account inactive',
+    pageSub: 'This account is currently inactive. Complete a transaction on your account to reactivate it, then try receiving again.',
+    statusTitle: 'Account inactive',
+    statusDesc: 'This account is currently inactive. To reactivate it and receive this payment, please complete a transaction on your account.',
+    noticeTitle: 'What should you do?',
+    noticeSteps: [
+      '<strong>Make a transaction</strong> on your account (transfer, deposit, or pay a bill)',
+      'Wait for the <strong>confirmation message</strong> from MyAfricell',
+      'Come back to this page and <strong>tap "Confirm Receipt" again</strong>'
+    ],
+    noticeFoot: 'If your account is still inactive after a transaction, contact MyAfricell customer care or visit your nearest Africell branch with your ID.',
+    kTransaction: 'Reference',
+    kRecipient: 'Recipient',
+    kAmount: 'Amount',
+    kCountry: 'Country',
+    kStatus: 'Status',
+    statusLabel: 'Account inactive',
+    needHelp: 'Customer Care',
+    callLabel: 'Call',
+    close: 'Close'
+  };
+
+  const CURRENCY_LOCALE = { NLe: 'en-SL', SLL: 'en-SL', USD: 'en-US' };
+  function formatAmount(amount, currency) {
+    const locale = CURRENCY_LOCALE[currency] || 'en-SL';
+    const n = Number(amount);
+    if (!isFinite(n)) return '—';
+    try {
+      return new Intl.NumberFormat(locale, {
+        minimumFractionDigits: 0, maximumFractionDigits: 2
+      }).format(n) + ' ' + (currency || '');
+    } catch (e) { return n + ' ' + (currency || ''); }
+  }
+
+  const tx = {
+    ref: urlParams.get('tx') || '',
+    am:  urlParams.get('am') || '',
+    cur: urlParams.get('cur') || '',
+    rn:  urlParams.get('rn') || '',
+    c:   urlParams.get('c') || 'Sierra Leone',
+    pu:  urlParams.get('pu') || ''
+  };
+
+  function applyTranslations() {
+    document.title = T.docTitle;
+    document.getElementById('pageTitle').textContent = T.pageTitle;
+    document.getElementById('pageSub').textContent = T.pageSub;
+    document.getElementById('statusTitle').textContent = T.statusTitle;
+    document.getElementById('statusDesc').textContent = T.statusDesc;
+    document.getElementById('noticeTitle').textContent = T.noticeTitle;
+    document.getElementById('noticeFoot').textContent = T.noticeFoot;
+    document.getElementById('kTransaction').textContent = T.kTransaction;
+    document.getElementById('kRecipient').textContent = T.kRecipient;
+    document.getElementById('kAmount').textContent = T.kAmount;
+    document.getElementById('kCountry').textContent = T.kCountry;
+    document.getElementById('kStatus').textContent = T.kStatus;
+    document.getElementById('statusLabel').textContent = T.statusLabel;
+    document.getElementById('needHelpLabel').textContent = T.needHelp;
+    document.getElementById('callLabel').textContent = T.callLabel;
+    document.getElementById('closeBtn').textContent = T.close;
+
+    const ol = document.getElementById('noticeSteps');
+    if (ol) ol.innerHTML = T.noticeSteps.map(s => '<li>' + s + '</li>').join('');
+  }
+
+  function populate() {
+    applyTranslations();
+    document.getElementById('txId').textContent = tx.ref || '—';
+    document.getElementById('recipientName').textContent = tx.rn || '—';
+    document.getElementById('amountLabel').textContent = tx.am ? formatAmount(tx.am, tx.cur) : '—';
+    document.getElementById('countryLabel').textContent = tx.c || '—';
+    document.getElementById('supportNum').textContent = '111';
+  }
+
+  function closePage() {
+    if (tx.ref) {
+      try {
+        const base = new URL('/', window.location.origin);
+        base.search = '?r=' + encodeURIComponent(tx.ref) + '&lang=en';
+        window.location.href = base.toString();
+        return;
+      } catch (e) {}
+    }
+    window.location.href = '/';
+  }
+
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePage(); });
+  document.addEventListener('DOMContentLoaded', populate);
+</script>
+</body>
+</html>
